@@ -31,6 +31,8 @@ Amazon RDS (MySQL Engine)
 
 SQLectron (Database GUI Tool)
 
+![Sqlectron](https://github.com/SPaital98/Beg_2Tier_RDS_Project/blob/8e6a318c0e4b7027c3b0c2a0daa046e3059ec3e2/Sqlectron.PNG)
+
 VS Code
 
 🗄 Database Setup (Amazon RDS)
