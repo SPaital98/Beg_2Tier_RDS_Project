@@ -56,6 +56,8 @@ Open browser:
 
 http://localhost:3000
 
+![Localhost](https://github.com/SPaital98/Beg_2Tier_RDS_Project/blob/b65de43288f728454515b28b13eccebb6c6f6672/Output.PNG)
+
 You will see data fetched from Amazon RDS.
 
 🔐 Security Configuration
