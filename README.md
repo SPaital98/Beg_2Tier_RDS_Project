@@ -1,85 +1,73 @@
 🚀 2-Tier Node.js Application with AWS RDS (MySQL)
+📌 Project Description
 
-📌 Project Overview
+This project demonstrates a simple 2-Tier Architecture where:
 
-This project demonstrates a simple 2-Tier Architecture:
+The Backend (Node.js + Express) runs locally using VS Code.
 
-Application Layer → Node.js (Running on Localhost / EC2)
+The Database (MySQL) is hosted on Amazon RDS (AWS Cloud).
 
-Database Layer → Amazon RDS (MySQL)
+Data is tested using SQLectron.
 
-Database tested using SQLectron
+Output is viewed in browser using http://localhost:3000.
 
-Application tested on http://localhost:3000
+🏗 Architecture Overview
 
-This setup simulates a real-world production architecture where the application server communicates securely with a managed cloud database.
+Browser (localhost:3000)
+        ↓
+Node.js Backend (Local Machine)
+        ↓
+Amazon RDS (MySQL Database in AWS)
 
-🏗 Architecture Diagram
+☁ Technologies Used
 
-User Browser
-     ↓
-Node.js Application (Port 3000)
-     ↓
-Amazon RDS (MySQL)
+Node.js
 
-☁ AWS Services Used
+Express.js
 
-Amazon RDS – Managed MySQL Database
+MySQL2 (Node package)
 
-Security Groups – To allow MySQL (Port 3306) access
+Amazon RDS (MySQL Engine)
 
-VS Code – Backend development
+SQLectron (Database GUI Tool)
 
-SQLectron – Database testing
+VS Code
 
-🗄 Database Configuration
-
-RDS Details:
-
-Engine: MySQL
-
-Port: 3306
-
-Public Access: Enabled (for testing)
-
-Security Group: Allowed inbound MySQL traffic
-
-📂 Database Schema
-
-Create Database
-
+🗄 Database Setup (Amazon RDS)
+1️⃣ Create Database
 CREATE DATABASE twotier_project;
-
-Create Table
+2️⃣ Create Users Table
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100),
     email VARCHAR(100) UNIQUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
-➕ Insert Sample Data
-
+3️⃣ Insert Sample Data
 INSERT INTO users (name, email, created_at)
 VALUES ('Megha', 'megha@gmail.com', NOW());
 
-🔍 Fetch Data
-SELECT * FROM users;
-
-🖥 Backend Configuration (Node.js)
-
-▶ Run Application
+▶ Run the Application
 node server.js
 
-Open in browser:
+Open browser:
 
 http://localhost:3000
-🔐 Security Considerations
+
+You will see data fetched from Amazon RDS.
+
+🔐 Security Configuration
+
+RDS Security Group allows inbound MySQL (Port 3306)
+
+Public access enabled for testing
+
+Credentials stored inside backend file (for learning purpose only)
 
 🎯 Key Learning Outcomes
 
 ✔ Understanding 2-Tier Architecture
 ✔ Connecting Node.js to AWS RDS
-✔ Configuring Security Groups
-✔ Running SQL Queries from Backend
-✔ Testing Database using SQLectron
+✔ Running SQL queries from backend
+✔ Testing database using SQLectron
+✔ Viewing API response in browser
